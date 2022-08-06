@@ -1,5 +1,3 @@
-[Home](/wikis/Home)
-
-[GpuMemoryTracker](/wikis/GpuMemoryTracker)
-
-[MemBench Notes](wikis/MemBench-Notes)
+- [Home](https://gitlab.pnnl.gov/perf-lab/membench/-/wikis/Home)
+- [GpuMemoryTracker](https://gitlab.pnnl.gov/perf-lab/membench/-/wikis/GpuMemoryTracker)
+- [MemBench Notes](https://gitlab.pnnl.gov/perf-lab/membench/-/wikis/MemBench-Notes)
