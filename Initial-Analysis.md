@@ -107,6 +107,8 @@ All benchmarks are compared with `spread`, `P-spread`, and `E-spread` against `c
 ## AMG
 ![amg](uploads/4bcd6b1e13a9e5078850f40ed6529681/amg.png)
 
+> Y-axis represents percentage differences compared to `close`. Higher is better.
+
 - For `nthreads=1`, the triad performs very differently across sizes/policies, even though it's only one thread (seems to be common in a lot of these benchmarks)
   - For `sizes=384,448`, `E-spread` performs better, why? (due to difference in clock freq?)
 - In all spread policies and work sizes, `nthreads=2` the `triad` performs better compared to `close` (about 15% better)
@@ -190,7 +192,7 @@ All benchmarks are compared with `spread`, `P-spread`, and `E-spread` against `c
 
 > Y-axis represents percentage differences compared to `close`. Lower is better.
 
-- There is a general trend for all functions here: performnace increases from `nthreads=1` till `nthreads=6/8` ({add,triad}/{copy,scale}) and trending down after that. (remember lower is better here)
+- There is a general trend for all functions here: performance increases from `nthreads=1` till `nthreads=6/8` ({add,triad}/{copy,scale}) and trending down after that. (remember lower is better here)
 - `spread` policy stands out here, 
   - perforrming **poorly** compared to others in `triad` for `4<=nthreads<=10`
   - perforrming **similar** compared to others in `triad` for `nthreads=2,14,16`
