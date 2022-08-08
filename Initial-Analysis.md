@@ -8,6 +8,35 @@
   - 8 E-cores (1 hyper thread per core)
   - Total = 24 logical cores.
 
+### CPU configuration
+
+| CPU | NODE | SOCKET | CORE | L1d:L1i:L2:L3 | ONLINE |    MAXMHZ |   MINMHZ |      MHZ |
+| --- | ---- | ------ | ---- | ------------- | ------ | --------- | -------- | -------- |
+|   0 |    0 |      0 |    0 | 0:0:0:0       |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|   1 |    0 |      0 |    0 | 0:0:0:0       |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|   2 |    0 |      0 |    1 | 4:4:1:0       |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|   3 |    0 |      0 |    1 | 4:4:1:0       |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|   4 |    0 |      0 |    2 | 8:8:2:0       |    yes | 6500.0000 | 800.0000 |  961.308 |
+|   5 |    0 |      0 |    2 | 8:8:2:0       |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|   6 |    0 |      0 |    3 | 12:12:3:0     |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|   7 |    0 |      0 |    3 | 12:12:3:0     |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|   8 |    0 |      0 |    4 | 16:16:4:0     |    yes | 6700.0000 | 800.0000 | 3200.000 |
+|   9 |    0 |      0 |    4 | 16:16:4:0     |    yes | 6700.0000 | 800.0000 | 3200.000 |
+|  10 |    0 |      0 |    5 | 20:20:5:0     |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|  11 |    0 |      0 |    5 | 20:20:5:0     |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|  12 |    0 |      0 |    6 | 24:24:6:0     |    yes | 6700.0000 | 800.0000 | 3200.000 |
+|  13 |    0 |      0 |    6 | 24:24:6:0     |    yes | 6700.0000 | 800.0000 | 3200.000 |
+|  14 |    0 |      0 |    7 | 28:28:7:0     |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|  15 |    0 |      0 |    7 | 28:28:7:0     |    yes | 6500.0000 | 800.0000 | 3200.000 |
+|  16 |    0 |      0 |    8 | 32:32:8:0     |    yes | 3900.0000 | 800.0000 | 3895.383 |
+|  17 |    0 |      0 |    9 | 33:33:8:0     |    yes | 3900.0000 | 800.0000 | 3200.000 |
+|  18 |    0 |      0 |   10 | 34:34:8:0     |    yes | 3900.0000 | 800.0000 | 3200.000 |
+|  19 |    0 |      0 |   11 | 35:35:8:0     |    yes | 3900.0000 | 800.0000 | 3200.000 |
+|  20 |    0 |      0 |   12 | 36:36:9:0     |    yes | 3700.0000 | 800.0000 | 3699.950 |
+|  21 |    0 |      0 |   13 | 37:37:9:0     |    yes | 3700.0000 | 800.0000 | 3200.000 |
+|  22 |    0 |      0 |   14 | 38:38:9:0     |    yes | 3700.0000 | 800.0000 | 3200.000 |
+|  23 |    0 |      0 |   15 | 39:39:9:0     |    yes | 3700.0000 | 800.0000 | 3200.000 |
+
 ## OMP Policy Classification
 
 The goal here is to restrict one hardware thread per core per socket (in this case only one socket) and try different spread/close policies. This is done because the default `OMP_PROC_BIND=spread` spreads across all (24) logical cores.
@@ -79,18 +108,33 @@ All benchmarks are compared with `spread`, `P-spread`, and `E-spread` against `c
 - For `nthreads=1`, the triad performs very differently across sizes/policies, even though it's only one thread
   - For `sizes=384,448`, `E-spread` performs better, why? (due to difference in clock freq?)
 - In all spread policies and work sizes, `nthreads=2` the `triad` performs better compared to `close` (about 15% better)
+- At `nthreads=4`, `spread` performs worse compared to others in `triad`
+- Overall, the performance improves till 8 threads and falls down after that
 
 ## GAP Benchmark Suite
 
 ### Connected Components
 ![gapbs_cc](uploads/608187c5b371fdbd24f0c72029d7189c/gapbs_cc.png)
 
+- In all spread policies and work sizes, `nthreads=2` the `triad` performs better compared to `close` (about 20% better)
+- For `nthreads=4-10`, spread performs worse compared to others in triad.
+- The overall trend of performance goes down as we go through `nthreads=2-16`.
+- For `nthread=16`, `close` performs better (5-7%) compared to `triad`.
+
 ### Page Rank
 ![gapbs_pr](uploads/b1b7601637de1ebe88ff4482c63e6475/gapbs_pr.png)
+
+- For `nthreads=1`, the triad performs very differently across `sizes=20-22`, even though it's only one thread
+- In all spread policies and work sizes, `nthreads=2` the `triad` performs better compared to `close` (about 40%<=p<=60% better)
+- The overall trend of performance goes down as we go through `nthreads=2-16`.
+- For `nthread=14,16` and `size=25`, `close` performs better (9-10%) compared to `triad`.
 
 ## miniVite-x
 ![minivite_x](uploads/7b648aac696f16c496e903e7c5411bfd/minivite_x.png)
 
+- For `nthreads=1`, the triad performs very differently across sizes/policies, even though it's only one thread
+- For `nthreads>=4`, `spread` tends to perform worse compared to others in `triad`
+- For `nthreads>=12`, the `P-spread`, `E-spread` performs significantly higher
 ## NAS Parallel Benchmarks
 
 ### BT
