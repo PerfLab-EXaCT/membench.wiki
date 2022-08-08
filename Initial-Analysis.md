@@ -1,6 +1,18 @@
 # Setup
 
-## Policy: spread
+## Test Environment
+
+- CPU: 12th Gen Intel(R) Core(TM) i9-12900KF
+- 16 cores
+  - 8 P-cores (2 hyper threads per core)
+  - 8 E-cores (1 hyper thread per core)
+  - Total = 24 logical cores.
+
+## OMP Policy Classification
+
+The goal here is to restrict one hardware thread per core per socket (in this case only one socket) and try different spread/close policies. This is done because the default `OMP_PROC_BIND=spread` spreads across all (24) logical cores.
+
+### Policy: spread
 
 | OMP_NUM_THREADS | OMP_PLACES (spread)                                                               |
 | --------------- | --------------------------------------------------------------------------------- |
@@ -14,7 +26,7 @@
 |  14             |  {0},{2},{4},{6},{8},{10},{12},{14},{16},{17},{18},{19},{20},{21}                 |
 |  16             |  {0},{2},{4},{6},{8},{10},{12},{14},{16},{17},{18},{19},{20},{21},{22},{23}       |
 
-## Policy: close
+### Policy: close
 
 | OMP_NUM_THREADS | OMP_PLACES (close)                                                                |
 | --------------- | --------------------------------------------------------------------------------- |
@@ -28,7 +40,7 @@
 |  14             |  {0},{2},{4},{6},{8},{10},{12},{14},{16},{17},{18},{19},{20},{21}                 |
 |  16             |  {0},{2},{4},{6},{8},{10},{12},{14},{16},{17},{18},{19},{20},{21},{22},{23}       |
 
-## Policy: P-spread
+### Policy: P-spread
 
 | OMP_NUM_THREADS | OMP_PLACES (P-spread)                                                             |
 | --------------- | --------------------------------------------------------------------------------- |
@@ -42,7 +54,7 @@
 |  14             |  {0},{2},{4},{6},{8},{10},{12},{14},{16},{17},{18},{19},{20},{21}                 |
 |  16             |  {0},{2},{4},{6},{8},{10},{12},{14},{16},{17},{18},{19},{20},{21},{22},{23}       |
 
-## Policy: E-spread
+### Policy: E-spread
 
 | OMP_NUM_THREADS | OMP_PLACES (E-spread)                                                             |
 | --------------- | --------------------------------------------------------------------------------- |
@@ -59,8 +71,14 @@
 
 # Benchmarks
 
+All benchmarks are compared with `spread`, `P-spread`, and `E-spread` against `close`.
+
 ## AMG
 ![amg](uploads/4bcd6b1e13a9e5078850f40ed6529681/amg.png)
+
+- For `nthreads=1`, the triad performs very differently across sizes/policies, even though it's only one thread
+  - For `sizes=384,448`, `E-spread` performs better, why? (due to difference in clock freq?)
+- In all spread policies and work sizes, `nthreads=2` the `triad` performs better compared to `close` (about 15% better)
 
 ## GAP Benchmark Suite
 
