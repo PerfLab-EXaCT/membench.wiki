@@ -1,5 +1,7 @@
 > :warning: **This analysis is SCRAPPED due to faulty data collection in benchmarks!**
 
+[[_TOC_]]
+
 All benchmarks are compared with `spread`, `P-spread`, and `E-spread` against `close`.
 
 ## AMG
