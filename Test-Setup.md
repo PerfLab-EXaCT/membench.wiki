@@ -97,3 +97,6 @@ The goal here is to restrict one hardware thread per core per socket (in this ca
 |  14             |  {0},{2},{4},{6},{8},{10},{16},{17},{18},{19},{20},{21},{22},{23}                 |
 |  16             |  {0},{2},{4},{6},{8},{10},{12},{14},{16},{17},{18},{19},{20},{21},{22},{23}       |
 
+### Policy: false
+
+**No Affinity:** For this policy `OMP_PROC_BIND` is set to `false` which disables all types of OpemMP affinity configuration for a program.
