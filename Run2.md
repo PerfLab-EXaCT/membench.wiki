@@ -5,7 +5,7 @@ All benchmarks are compared with `spread`, `P-spread`, and `E-spread` against `c
 ## Common
 
 - `P-spread` and `false` seem to perform very similar when compared to `close`
-  - Except for some exceptions in `minivite-x` and `NBP_ft` in the case of `false`
+  - Except for some variations in `minivite-x` and `NBP_ft` in the case of `false`
 - `spread` and `E-spread` show signs of variation (mostly lower with the fewer no.of threads) in performance compared to `close` and others.
   - In most of the cases where both `spread` and `E-spread` perform worse compared to `close`, `spread` tends to perform better in comparison to  `E-spread`.
 
