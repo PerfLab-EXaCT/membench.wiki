@@ -71,6 +71,7 @@
 - [x] Test with NO affinity (`OMP_PROC_BIND=false`)
 - [x] Use arabic graph for miniVite-x
 - [x] Add Intel® Memory Latency Checker (Random R/W) to benchmarks
+- [ ] Make sure that OMP task sizes are big enough for STREAM benchmark (factor in cores along with array size)
 - [ ] OMP scheduling (make sure to have same scheduling constructs within the workloads)
 - [ ] Option to enable/disable HFI (to compare it with no affinity case)
 - [ ] Option to enable/disable Hyperthreading
