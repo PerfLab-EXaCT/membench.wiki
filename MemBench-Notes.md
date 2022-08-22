@@ -1,3 +1,4 @@
+[[_TOC_]]
 # Benchmarks
 
 - [Gapbs](https://github.com/sbeamer/gapbs)
