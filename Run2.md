@@ -221,7 +221,7 @@ All benchmarks are compared with `spread`, `P-spread`, and `E-spread` against `c
 
 ### Configuration
 
-Experiments are run with hyper-threading enabled (default configuration in IntelMLC).
+Experiments are run with loaded latency mode and hyper-threading enabled (default configuration in IntelMLC).
 
 ### Terminology
 - `randR`: random reads
