@@ -73,7 +73,7 @@
 - [x] Use arabic graph for miniVite-x
 - [x] Add Intel® Memory Latency Checker (Random R/W) to benchmarks
 - [x] Make sure that OMP task sizes are big enough for STREAM benchmark (factor in cores along with array size)
-- [ ] OMP scheduling (make sure to have same scheduling constructs within the workloads)
+- [x] OMP scheduling (make sure to have same scheduling constructs within the workloads). Currently every benchmark is scheduled with static. 
 - [ ] Option to enable/disable HFI (to compare it with no affinity case)
 - [ ] Option to enable/disable Hyperthreading
 - [ ] Use `memgaze` to do CPUID aware memory analysis
