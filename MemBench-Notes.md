@@ -78,4 +78,5 @@
 - [ ] Option to enable/disable Hyperthreading
 - [ ] Use `memgaze` to do CPUID aware memory analysis
 - [ ] Figure out how to use `darknet` benchmark
-- [ ] Compare benchmarks across architectures (homogenous/heterogenous & desktop/server) 
+- [ ] Compare benchmarks across architectures (homogenous/heterogenous & desktop/server)
+- [ ] Figure out how default `OMP_PROC_BIND=spread` works
