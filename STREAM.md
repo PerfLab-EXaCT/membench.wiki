@@ -1,5 +1,7 @@
 [[_TOC_]]
 
+> Diffs are compared against `close` policy in all cases
+
 ## STREAM ArraySize = 125 MB
 
 ![STREAM](uploads/ef1b19245868cc885ddb17e38d76d26f/STREAM.png)
