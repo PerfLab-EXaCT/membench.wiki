@@ -80,3 +80,8 @@
 - [ ] Figure out how to use `darknet` benchmark
 - [ ] Compare benchmarks across architectures (homogenous/heterogenous & desktop/server)
 - [ ] Figure out how default `OMP_PROC_BIND=spread` works
+- [ ] miniVite w/ >16 (same places)
+- [ ] Are omp places being respected? (esp. bind=false)
+- [ ] Are threads migrated? (bind=false)
+  - [ ] If they are migrated, where exaclty (cpu ids)? Use memgaze for this.
+- [ ] Joseph: Explore more workloads (graph inputs) for miniVite.
