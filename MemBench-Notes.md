@@ -73,13 +73,13 @@
 - [x] Use arabic graph for miniVite-x
 - [x] Add Intel® Memory Latency Checker (Random R/W) to benchmarks
 - [x] Make sure that OMP task sizes are big enough for STREAM benchmark (factor in cores along with array size)
-- [x] OMP scheduling (make sure to have same scheduling constructs within the workloads). Currently every benchmark is scheduled with static. 
+- [x] OMP scheduling (make sure to have same scheduling constructs within the workloads). **Currently, every benchmark is scheduled with static.** 
 - [ ] Option to enable/disable HFI (to compare it with no affinity case)
 - [ ] Option to enable/disable Hyperthreading
 - [ ] Use `memgaze` to do CPUID aware memory analysis
 - [ ] Figure out how to use `darknet` benchmark
 - [ ] Compare benchmarks across architectures (homogenous/heterogenous & desktop/server)
-- [ ] Figure out how default `OMP_PROC_BIND=spread` works
+- [x] Figure out how default `OMP_PROC_BIND=spread` works. See benchmarks/omp-test/omp-spread.py
 - [ ] miniVite w/ >16 (same places)
 - [ ] Are omp places being respected? (esp. bind=false)
 - [ ] Are threads migrated? (bind=false)
