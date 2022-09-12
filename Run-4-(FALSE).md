@@ -2,7 +2,7 @@
 
 # Run Config
 - Policies: `spread`, `close`, `P-spread`, `E-spread`
-- `OMP_PROC_BIND=true`
+- `OMP_PROC_BIND=false`
 - `OMP_PLACES=<policy>`
 
 # AMG
