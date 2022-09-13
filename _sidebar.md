@@ -9,3 +9,4 @@
   - [STREAM](https://gitlab.pnnl.gov/perf-lab/membench/-/wikis/STREAM)
   - [Run 4 (TRUE)](https://gitlab.pnnl.gov/perf-lab/membench/-/wikis/Run-4-(True))
   - [Run 4 (FALSE)](https://gitlab.pnnl.gov/perf-lab/membench/-/wikis/Run-4-(FALSE))
+  - [MemGaze Analysis](https://gitlab.pnnl.gov/perf-lab/membench/-/wikis/MemGaze-Analysis)
