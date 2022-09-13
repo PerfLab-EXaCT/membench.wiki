@@ -1,5 +1,10 @@
 [[_TOC_]]
 
+# Target
+```shell
+miniVite-v3 add -f arabic-2005.bin
+```
+
 # Period = 10,000,000 (10M)
 | LVL             | Number_of_Nodes | Multiplier      | Window_Size     | FP              | Strided_FP      | Indirect_FP     | Constant_Loads  | Unknown         | Total_Loads     | Cont2Load_ratio | NPF_Rate        | NPF_Growth_Rate | Growth_Rate     |
 | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: |
