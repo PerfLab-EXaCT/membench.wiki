@@ -69,6 +69,8 @@
 
 # TODO
 
+## Preliminary
+
 - [x] Test with NO affinity (`OMP_PROC_BIND=false`)
 - [x] Use arabic graph for miniVite-x
 - [x] Add Intel® Memory Latency Checker (Random R/W) to benchmarks
@@ -76,12 +78,16 @@
 - [x] OMP scheduling (make sure to have same scheduling constructs within the workloads). **Currently, every benchmark is scheduled with static.** 
 - [ ] Option to enable/disable HFI (to compare it with no affinity case)
 - [ ] Option to enable/disable Hyperthreading
-- [ ] Use `memgaze` to do CPUID aware memory analysis
 - [ ] Figure out how to use `darknet` benchmark
 - [ ] Compare benchmarks across architectures (homogenous/heterogenous & desktop/server)
 - [x] Figure out how default `OMP_PROC_BIND=spread` works. **See benchmarks/omp-test/omp-spread.py**
-- [ ] miniVite w/ >16 (same places)
+
+## Memgaze Analysis
+
+- [x] miniVite w/ >16 (same places). **Gets slightly worse as threads inscrease**
 - [ ] Are omp places being respected? (esp. bind=false)
-- [ ] Are threads migrated? (bind=false)
+- [x] Are threads migrated? (bind=false) **Yes**
   - [ ] If they are migrated, where exaclty (cpu ids)? Use memgaze for this.
 - [ ] Joseph: Explore more workloads (graph inputs) for miniVite.
+- [ ] Use `memgaze` to do CPUID aware memory analysis
+- [ ] Compare across all policies/proc_binds
