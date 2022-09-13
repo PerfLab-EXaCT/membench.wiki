@@ -81,6 +81,7 @@
 - [ ] Figure out how to use `darknet` benchmark
 - [ ] Compare benchmarks across architectures (homogenous/heterogenous & desktop/server)
 - [x] Figure out how default `OMP_PROC_BIND=spread` works. **See benchmarks/omp-test/omp-spread.py**
+- [ ] Consider weak scaling vs strong scaling in terms of cores vs caches.
 
 ## Memgaze Analysis
 
