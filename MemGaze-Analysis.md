@@ -3,6 +3,7 @@
 # Common
 - OMP_PLACES={0},{2},{4},{6},{8},{10},{12},{14},{16},{17},{18},{19},{20},{21},{22},{23}
 - OMP_NUM_THREADS=16
+- Each graph title: `<policy>, <proc_bind>, <function_name>`
 
 # PROC_BIND=true
 
