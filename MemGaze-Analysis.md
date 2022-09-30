@@ -8,6 +8,9 @@
 - MemGaze Instrumentation Mode: `pt-load-store`
 - Each graph title: `<policy>, <proc_bind>, <function_name>`
 
+# Common Analysis
+- In all cases, `PROC_BIND=false` seems to have **larger** footprint and size compared to `PROC_BIND=true`.
+
 # PROC_BIND=true
 
 ![distBuildLocalMapCounter_dyninst-CPUFP](uploads/a9fbfcd65cb3ac29e122cd21f2541f11/distBuildLocalMapCounter_dyninst-CPUFP.png)
