@@ -1,5 +1,9 @@
 [[_TOC_]]
 
+# Common
+- OMP_PLACES={0},{2},{4},{6},{8},{10},{12},{14},{16},{17},{18},{19},{20},{21},{22},{23}
+- OMP_NUM_THREADS=16
+
 # PROC_BIND=true
 
 ![distBuildLocalMapCounter_dyninst-CPUFP](uploads/a9fbfcd65cb3ac29e122cd21f2541f11/distBuildLocalMapCounter_dyninst-CPUFP.png)
